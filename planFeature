@@ -1,0 +1,9 @@
+//Add more filter options (e.g., release year, director).
+сделать так, чтобы было только два выпадающих листа
+ОДин лист с параметрами фильтра или сортировки, а второй выпадающий лист выбор конкретного критерия.
+
+//Implement a search bar to search movies by title or description.
+
+//Display movie details (e.g., plot, cast) when a movie is selected.
+
+//Integrate with a movie database API to fetch movie data dynamically.
