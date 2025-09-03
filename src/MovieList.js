@@ -29,6 +29,8 @@ function MovieList() {
 
   const [sortOption, setSortOption] = useState("title");
 
+  const [searchStr, setSearch] = useState(" ");
+
   const handleFilterChange = (event) => {
     setFilterGenre(event.target.value);
   };
@@ -47,7 +49,24 @@ function MovieList() {
     setSortOption(event.target.value);
   };
 
-  const filteredMovies = movies.filter((movie) => {
+  const filteredByValue = (searchStr) => {
+    const term = searchStr.toLowerCase().trim();
+    return searchStr === "" || term === ""
+      ? movies
+      : movies.filter((movie) =>
+          Object.values(movie).some((val) =>
+            typeof val === "string" ? val.toLowerCase().includes(term) : false
+          )
+        );
+  };
+
+  const handleSearch = (event) => {
+    setSearch(event.target.value);
+    //Искать event.target.value в movie жанрах, титульных
+    filteredByValue(event.target.value);
+  };
+
+  const filteredByFields = movies.filter((movie) => {
     if (filterGenre) {
       return movie.genre === filterGenre;
     } else if (filterTitle) {
@@ -59,14 +78,27 @@ function MovieList() {
     } else return true;
   });
 
+  const filteredMovies = filteredByValue(searchStr, filteredByFields);
+  {
+  }
+
   const sortedMovies = filteredMovies.sort((a, b) => {
     if (sortOption === "title") {
       return a.title.localeCompare(b.title);
-    }
+    } else if (sortOption === "releaseYear") {
+      return a.releaseYear.localeCompare(b.releaseYear);
+    } else return true;
   });
 
   return (
     <div>
+      <input
+        className="input"
+        value={searchStr} // Показываем текущее значение
+        onChange={handleSearch} // Обновляем при изменении
+        placeholder="Поиск..."
+      />
+
       <select value={filterGenre} onChange={handleFilterChange}>
         <option value="">All Genres</option>
         <option value="Action">Action</option>
@@ -103,6 +135,7 @@ function MovieList() {
       <ul>
         {sortedMovies.map((movie) => (
           <li key={movie.title}>{movie.title}</li>
+          //sortOption вместо
         ))}
       </ul>
     </div>
