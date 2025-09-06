@@ -1,6 +1,6 @@
-import React from 'react';
-import MovieList from './MovieList';
-import './App.css';
+import React from "react";
+import MovieList from "./MovieList";
+import "./styles/App.css";
 
 function App() {
   return (
