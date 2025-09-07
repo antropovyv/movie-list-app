@@ -47,6 +47,8 @@ function MovieList() {
     setSortOption(event.target.value);
   };
 
+
+  // TODO: учесть многокритериальный фильтр
   const filteredMovies = movies.filter((movie) => {
     if (filterGenre) {
       return movie.genre === filterGenre;
